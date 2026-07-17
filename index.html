@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYTH &amp; ROID 予習ガイド | 2026.7.17 BLAZE GOTANDA</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8102e'/><text x='50' y='72' font-size='62' font-weight='900' text-anchor='middle' fill='white' font-family='Arial Black'>M</text></svg>">
+<style>
+  :root{
+    --red:#e3132b; --red-dark:#8e0b1c; --bg:#0a0a0c; --panel:#141418;
+    --line:#2a2a30; --txt:#eaeaea; --sub:#9a9aa2; --gold:#e8b64c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;line-height:1.7}
+  a{color:var(--gold)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px 80px}
+
+  /* hero */
+  .hero{position:relative;text-align:center;padding:60px 18px 44px;background:
+    linear-gradient(160deg,#16060a 0%,#0a0a0c 55%),
+    repeating-linear-gradient(115deg,transparent 0 38px,rgba(227,19,43,.06) 38px 40px);
+    border-bottom:2px solid var(--red)}
+  .hero .tour{color:var(--gold);font-size:clamp(12px,2.5vw,15px);letter-spacing:.2em;font-weight:700}
+  .hero .en{font-family:'Arial Black',Impact,sans-serif;font-size:clamp(32px,7vw,62px);letter-spacing:.04em;line-height:1.15;color:#fff;margin-top:6px}
+  .hero .en span{color:var(--red)}
+  .hero .fire{font-style:italic;font-size:clamp(16px,3.4vw,24px);color:var(--red);font-weight:900;letter-spacing:.08em;margin-top:4px}
+  .hero .date{margin-top:14px;font-size:clamp(14px,3vw,19px);letter-spacing:.14em;color:var(--txt);font-weight:700}
+  .hero .venue{margin-top:4px;color:var(--sub);letter-spacing:.1em;font-size:13.5px}
+
+  /* alert */
+  .alert{margin:26px 0;padding:14px 18px;background:#1d1206;border:1px solid var(--gold);border-left:6px solid var(--gold);border-radius:6px;font-size:14px}
+  .alert b{color:var(--gold)}
+  .alert + .alert{margin-top:-10px}
+
+  h2{margin:56px 0 6px;font-size:clamp(20px,4vw,26px);font-weight:900;letter-spacing:.06em;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:10px;height:28px;background:var(--red);transform:skewX(-15deg);flex-shrink:0}
+  .lead{color:var(--sub);font-size:13.5px;margin-bottom:20px}
+
+  /* setlist */
+  .setlist{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .setlist .head{padding:12px 18px;background:linear-gradient(90deg,var(--red-dark),transparent);font-weight:700;font-size:14px;letter-spacing:.08em}
+  .setlist ol{list-style:none}
+  .setlist li{display:flex;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--line);font-size:15px}
+  .setlist .no{font-family:'Arial Black',sans-serif;color:var(--red);font-size:18px;min-width:26px}
+  .setlist .t{font-weight:700}
+  .setlist .s{color:var(--sub);font-size:12.5px;margin-left:auto;text-align:right}
+
+  /* video song cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+  .card.hot{border-color:var(--red)}
+  .card .badge{position:absolute;top:0;right:0;z-index:5;background:var(--red);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.12em;padding:3px 10px;border-bottom-left-radius:8px}
+  .vid{position:relative;aspect-ratio:16/9;background:#000}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .yt{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;background:#000;border:0;padding:0}
+  .yt img{width:100%;height:100%;object-fit:cover;opacity:.75}
+  .yt::after{content:"▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:58px;height:42px;background:rgba(227,19,43,.92);border-radius:10px;color:#fff;
+    font-size:18px;display:flex;align-items:center;justify-content:center}
+  .yt:hover img{opacity:1}
+  .card .body{padding:13px 15px 14px}
+  .card .year{font-family:'Arial Black',sans-serif;color:var(--red);font-size:12.5px;letter-spacing:.1em}
+  .card h3{font-size:16.5px;margin:1px 0 2px;color:#fff}
+  .card .tie{font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:5px}
+  .card p{font-size:12.5px;color:var(--sub)}
+  .card .alt{font-size:11.5px;margin-top:7px}
+  .card .alt a{text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--txt);background:#1c1c22}
+  .card .alt a:hover{border-color:var(--red)}
+  .card .freq{position:absolute;top:0;left:0;z-index:5;background:rgba(10,10,12,.85);color:var(--gold);font-size:11px;font-weight:700;padding:3px 10px;border-bottom-right-radius:8px;letter-spacing:.05em}
+
+  /* spotify */
+  .spotify iframe{border-radius:12px;border:0;width:100%;height:420px}
+
+  /* map */
+  #map{height:340px;border-radius:10px;border:1px solid var(--line)}
+  .access{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px}
+  .access div{display:flex;padding:4px 0}
+  .access .k{color:var(--sub);min-width:7.5em;flex-shrink:0}
+
+  footer{margin-top:70px;text-align:center;color:#55555c;font-size:11.5px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tour">MYTH &amp; ROID Tour 2026-2027</div>
+  <div class="en">MYTH <span>&amp;</span> ROID</div>
+  <div class="fire">"I know your fire"</div>
+  <div class="date">2026.7.17 FRI&ensp;OPEN 18:15 / START 19:00</div>
+  <div class="venue">BLAZE GOTANDA（五反田）／ スタンディング ／ ドリンク代 ¥700 別途</div>
+</div>
+
+<div class="wrap">
+
+  <div class="alert">⚠️ <b>チケットは店頭発券。</b>行く前にコンビニ発券を忘れずに（2枚・計17,050円）。入場時に<b>ドリンク代¥700</b>（現金があると安心）。</div>
+
+  <h2>直近ライブの実績セトリ</h2>
+  <p class="lead">6日前のアニサマ2026（7/11 幕張メッセ）で実際に演った4曲。ワンマンツアー初週なので新曲群はほぼ確実。</p>
+  <div class="setlist">
+    <div class="head">Animelo Summer Live 2026 — 2026.7.11</div>
+    <ol>
+      <li><span class="no">01</span><span class="t">JINGO JUNGLE</span><span class="s">幼女戦記 OP（2017・定番）</span></li>
+      <li><span class="no">02</span><span class="t">NOX LUX</span><span class="s">リゼロ3期 ED（2024）</span></li>
+      <li><span class="no">03</span><span class="t">Ender Ember</span><span class="s">リゼロ4期 ED・feat. TK（2026）</span></li>
+      <li><span class="no">04</span><span class="t">Why? RED induction</span><span class="s">幼女戦記Ⅱ OP（2026）</span></li>
+    </ol>
+  </div>
+
+  <h2>🔥 最優先：近年のアニソン 2023–2026</h2>
+  <p class="lead">手薄な近年タイアップ曲。▶を押すとその場で再生。<b style="color:var(--gold)">「Why? RED induction / Awake Anew」は今日（7/16）配信リリースされたばかりの両A面</b>——ツアー初週の目玉になるはず。</p>
+  <div class="cards">
+    <div class="card hot">
+      <span class="badge">🔥 アニサマ披露済</span>
+      <div class="vid"><button class="yt" data-id="SrwCOIe_Lhw" aria-label="再生"><img src="https://i.ytimg.com/vi/SrwCOIe_Lhw/hqdefault.jpg" alt="Ender Ember MV"></button></div>
+      <div class="body">
+        <div class="year">2026.04</div>
+        <h3>Ender Ember <small>feat. TK(凛として時雨)</small></h3>
+        <div class="tie">Re:ゼロから始める異世界生活 4期 ED</div>
+        <p>リゼロ最新EDにしてTKコラボ。明日ほぼ確実に来る。</p>
+        <div class="alt"><a href="https://www.youtube.com/watch?v=iKLqlb_oX60" target="_blank">アニメ ノンクレED映像 ↗</a></div>
+      </div>
+    </div>
+    <div class="card hot">
+      <span class="badge">🔥 本日リリース</span>
+      <div class="vid"><button class="yt" data-id="9hrlfMldegI" aria-label="再生"><img src="https://i.ytimg.com/vi/9hrlfMldegI/hqdefault.jpg" alt="Why? RED induction"></button></div>
+      <div class="body">
+        <div class="year">2026.07.16</div>
+        <h3>Why? RED induction</h3>
+        <div class="tie">幼女戦記Ⅱ OP</div>
+        <p>JINGO JUNGLE直系の攻撃的ナンバー。アニサマでも披露済み。</p>
+        <div class="alt"><a href="https://www.youtube.com/watch?v=IVyvkwvsqW0" target="_blank">アニメ ノンクレOP映像 ↗</a></div>
+      </div>
+    </div>
+    <div class="card hot">
+      <span class="badge">🔥 本日リリース</span>
+      <div class="vid"><button class="yt" data-id="a09O2IYjvzk" aria-label="再生"><img src="https://i.ytimg.com/vi/a09O2IYjvzk/hqdefault.jpg" alt="Awake Anew"></button></div>
+      <div class="body">
+        <div class="year">2026.07.16</div>
+        <h3>Awake Anew</h3>
+        <div class="tie">クレバテスⅡ ED（2026年7月放送）</div>
+        <p>テーマは"自己受容"のダーク＆エモーショナル曲。Why? REDとの両A面。</p>
+      </div>
+    </div>
+    <div class="card hot">
+      <span class="badge">🔥 アニサマ披露済</span>
+      <div class="vid"><button class="yt" data-id="bVUEuXOjeDc" aria-label="再生"><img src="https://i.ytimg.com/vi/bVUEuXOjeDc/hqdefault.jpg" alt="NOX LUX MV"></button></div>
+      <div class="body">
+        <div class="year">2024.10</div>
+        <h3>NOX LUX</h3>
+        <div class="tie">Re:ゼロから始める異世界生活 3期 ED</div>
+        <p>STYX HELIXの系譜。ライブ定番入りしつつある。</p>
+        <div class="alt"><a href="https://www.youtube.com/watch?v=aPzI7S3MVI4" target="_blank">アニメ ノンクレED映像 ↗</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="vid"><button class="yt" data-id="lgP560HhOVs" aria-label="再生"><img src="https://i.ytimg.com/vi/lgP560HhOVs/hqdefault.jpg" alt="ACHE in PULSE MV"></button></div>
+      <div class="body">
+        <div class="year">2023.10</div>
+        <h3>ACHE in PULSE</h3>
+        <div class="tie">アークナイツ【冬隠帰路】OP</div>
+        <p>ミニアルバム Azul のリード曲。重心低めのM&amp;Rらしい一曲。</p>
+        <div class="alt"><a href="https://www.youtube.com/watch?v=SEpX-8wjqRc" target="_blank">アニメ ノンクレOP映像 ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>定番アニソンおさらい</h2>
+  <p class="lead">履修済みとのことなので確認用。左上はライブ頻出度。全部▶で再生可。</p>
+  <div class="cards">
+    <div class="card">
+      <span class="freq">★★★ 最頻出</span>
+      <div class="vid"><button class="yt" data-id="skqKOt73rvM" aria-label="再生"><img src="https://i.ytimg.com/vi/skqKOt73rvM/hqdefault.jpg" alt="L.L.L. MV"></button></div>
+      <div class="body"><div class="year">2015</div><h3>L.L.L.</h3><div class="tie">オーバーロード ED</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★★★</span>
+      <div class="vid"><button class="yt" data-id="tIhL2KHVdgE" aria-label="再生"><img src="https://i.ytimg.com/vi/tIhL2KHVdgE/hqdefault.jpg" alt="STYX HELIX MV"></button></div>
+      <div class="body"><div class="year">2016</div><h3>STYX HELIX</h3><div class="tie">リゼロ 1期 ED1</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★★★</span>
+      <div class="vid"><button class="yt" data-id="Yc8pu8TC7IM" aria-label="再生"><img src="https://i.ytimg.com/vi/Yc8pu8TC7IM/hqdefault.jpg" alt="Paradisus-Paradoxum MV"></button></div>
+      <div class="body"><div class="year">2016</div><h3>Paradisus-Paradoxum</h3><div class="tie">リゼロ 1期 OP2</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★★★</span>
+      <div class="vid"><button class="yt" data-id="5VRyiaszGtA" aria-label="再生"><img src="https://i.ytimg.com/vi/5VRyiaszGtA/hqdefault.jpg" alt="JINGO JUNGLE MV"></button></div>
+      <div class="body"><div class="year">2017</div><h3>JINGO JUNGLE</h3><div class="tie">幼女戦記 OP</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★★☆</span>
+      <div class="vid"><button class="yt" data-id="Cc-Ecr6Yh2Y" aria-label="再生"><img src="https://i.ytimg.com/vi/Cc-Ecr6Yh2Y/hqdefault.jpg" alt="HYDRA MV"></button></div>
+      <div class="body"><div class="year">2018</div><h3>HYDRA</h3><div class="tie">オーバーロードⅡ ED</div>
+      <div class="alt"><a href="https://www.youtube.com/watch?v=PEWC-IYa1Ws" target="_blank">アニメ ノンクレED映像 ↗</a></div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★★☆</span>
+      <div class="vid"><button class="yt" data-id="bI2-ioFv3UA" aria-label="再生"><img src="https://i.ytimg.com/vi/bI2-ioFv3UA/hqdefault.jpg" alt="VORACITY MV"></button></div>
+      <div class="body"><div class="year">2018</div><h3>VORACITY</h3><div class="tie">オーバーロードⅢ OP</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★☆☆</span>
+      <div class="vid"><button class="yt" data-id="epz9O3OStZM" aria-label="再生"><img src="https://i.ytimg.com/vi/epz9O3OStZM/hqdefault.jpg" alt="shadowgraph MV"></button></div>
+      <div class="body"><div class="year">2019</div><h3>shadowgraph</h3><div class="tie">ブギーポップは笑わない OP</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★☆☆</span>
+      <div class="vid"><button class="yt" data-id="XhoDGxppR7Y" aria-label="再生"><img src="https://i.ytimg.com/vi/XhoDGxppR7Y/hqdefault.jpg" alt="TIT FOR TAT MV"></button></div>
+      <div class="body"><div class="year">2019</div><h3>TIT FOR TAT</h3><div class="tie">慎重勇者 OP</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★☆☆</span>
+      <div class="vid"><button class="yt" data-id="HE5ld2PCWvw" aria-label="再生"><img src="https://i.ytimg.com/vi/HE5ld2PCWvw/hqdefault.jpg" alt="Forever Lost"></button></div>
+      <div class="body"><div class="year">2020</div><h3>Forever Lost</h3><div class="tie">劇場版メイドインアビス 深き魂の黎明 ED</div></div>
+    </div>
+    <div class="card">
+      <span class="freq">★☆☆</span>
+      <div class="vid"><button class="yt" data-id="Q-0s23Wu4QI" aria-label="再生"><img src="https://i.ytimg.com/vi/Q-0s23Wu4QI/hqdefault.jpg" alt="Endless Embrace MV"></button></div>
+      <div class="body"><div class="year">2022</div><h3>Endless Embrace</h3><div class="tie">メイドインアビス 烈日の黄金郷 ED</div></div>
+    </div>
+  </div>
+
+  <h2>その場で流し聴き</h2>
+  <p class="lead">人気曲順。移動中はここを再生しておけばOK。</p>
+  <div class="spotify">
+    <iframe src="https://open.spotify.com/embed/artist/1NRrtMvT3o1TI6I8XCuweq?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </div>
+
+  <h2>会場アクセス</h2>
+  <div id="map"></div>
+  <div class="access">
+    <div><span class="k">会場</span><span>BLAZE GOTANDA（2026年2月オープン・旧新宿BLAZEの後継、キャパ約500）</span></div>
+    <div><span class="k">住所</span><span>東京都品川区東五反田5-25-19 東京デザインセンター B1・B2</span></div>
+    <div><span class="k">最寄り</span><span>JR山手線・都営浅草線・東急池上線「五反田」駅 徒歩5分</span></div>
+    <div><span class="k">地図アプリ</span><span><a href="https://www.google.com/maps/search/BLAZE+GOTANDA+東京デザインセンター" target="_blank">Googleマップで開く</a></span></div>
+  </div>
+
+  <footer>MYTH &amp; ROID Tour 2026-2027 "I know your fire" — 2026.7.17 BLAZE GOTANDA</footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // クリックで初めてYouTube iframeを読む軽量化（15本一斉ロード防止）
+  document.querySelectorAll('.yt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.id + '?autoplay=1';
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+  });
+
+  const map = L.map('map').setView([35.6256, 139.7282], 16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap'}).addTo(map);
+  L.marker([35.6256, 139.7282]).addTo(map).bindPopup('<b>BLAZE GOTANDA</b><br>東京デザインセンター B1・B2').openPopup();
+  L.marker([35.6264, 139.7233]).addTo(map).bindPopup('五反田駅');
+</script>
+</body>
+</html>
